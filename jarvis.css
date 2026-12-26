@@ -1,0 +1,44 @@
+/* semua rata tengah */
+.section,.hero-content{text-align:center}
+.section h2,.section-text,.description,.project-box{margin-left:auto;margin-right:auto}
+.cards{max-width:850px;margin-left:auto;margin-right:auto}
+.hero{justify-content:center;gap:3%;padding:110px 3% 60px}
+.hero-content{display:flex;flex-direction:column;align-items:center}
+.hero .welcome{font:700 clamp(20px,3.4vw,40px)/1.5 monospace;letter-spacing:.25em}
+.hero .welcome::after{display:none}
+.cipher{display:block;color:#fff}
+.core{width:min(290px,70vw);aspect-ratio:1;border-radius:50%;margin:30px 0 12px;position:relative}
+.core img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:50%}
+.core::before,.core::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px dashed #ffffffaa;animation:spin 25s linear infinite}
+.core::after{inset:-26px;border:1px solid transparent;border-top-color:#fff;border-bottom-color:#fff;animation-duration:8s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.name{font:900 clamp(40px,6vw,72px) 'Cinzel Decorative',serif;letter-spacing:.2em;margin-top:25px;text-shadow:0 0 24px #fff8}
+.code{width:230px;display:grid;gap:25px}
+.code pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;font-size:12px;line-height:1.7;color:var(--muted);box-shadow:0 0 25px #ffffff14}
+/* galeri orbit: foto vertikal keliling bola */
+.slider{height:460px;background:none;border:0;box-shadow:none;perspective:1400px;--w:170px;--r:280px}
+.slider-track{transition:transform .8s ease}
+.slider .slider-track img{inset:auto;left:calc(50% - var(--w)/2);top:70px;width:var(--w);height:calc(var(--w)*1.5);opacity:.75;backface-visibility:visible;transform:rotateY(calc(var(--i)*45deg)) translateZ(var(--r));border:1px solid #ffffff80;box-shadow:0 0 22px #ffffff40;transition:opacity .5s}
+.slider .slider-track img.active{opacity:1}
+.globe{position:absolute;left:calc(50% - 90px);top:105px;width:180px;height:180px;border-radius:50%;background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 17px,#ffffff30 18px 19px),radial-gradient(circle at 35% 30%,#fff,#8b93a8 25%,#0a0d18 75%);box-shadow:0 0 60px #ffffff70}
+.socials{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+@media(max-width:1000px){.hero{flex-direction:column;gap:30px}.code{grid-template-columns:1fr 1fr;width:100%;max-width:480px}.code.left{order:2}.code.right{order:3}.code pre{overflow-x:auto;font-size:10px}}
+@media(max-width:650px){.slider{height:340px;--w:115px;--r:165px}.globe{scale:.65;top:65px}}
+
+/* fix: foto bulat sempurna */
+.core{flex:none;height:min(290px,70vw)}
+.core img{position:absolute;inset:0}
+/* biar judul ga ketutup navbar */
+.hero{padding-top:130px}
+/* lambang koding melayang di samping */
+.badges{display:flex;justify-content:space-around;grid-column:1/-1}
+.badges span{width:72px;height:72px;display:grid;place-items:center;border-radius:50%;border:1px solid #fff9;font:700 16px monospace;box-shadow:0 0 22px #fff5,inset 0 0 14px #fff3;animation:float 4s ease-in-out infinite}
+.badges span+span{animation-delay:-2s}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+/* logo percodingan kanan kiri */
+.logos{display:grid;grid-template-columns:repeat(2,86px);gap:36px 30px}
+.logos span{width:86px;height:86px;display:grid;place-items:center;border-radius:50%;background:#ffffffe8;box-shadow:0 0 28px #ffffff80;animation:float 4s ease-in-out infinite}
+.logos span:nth-child(2n){translate:0 40px;animation-delay:-2s}
+.logos img{width:52px;height:52px}
+@media(max-width:1000px){.logos{grid-template-columns:repeat(4,60px);gap:14px}.logos span{width:60px;height:60px}.logos span:nth-child(2n){translate:none}.logos img{width:36px;height:36px}.logos.left{order:2}.logos.right{order:3}}

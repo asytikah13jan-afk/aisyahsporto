@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&display=swap');
+:root{--bg:#02030a;--card:rgba(12,14,24,.75);--accent:#f2f3f7;--muted:#b4b8c4;--border:rgba(255,255,255,.16)}
+#milkyway{position:fixed;inset:0;pointer-events:none;z-index:0}
+.navbar,footer{background:rgba(2,3,10,.7)}
+.hero{background:none}
+.logo,.hero h1,.section h2{font-family:'Cinzel Decorative',serif;text-shadow:0 0 18px rgba(255,255,255,.45)}
+.hero h1{font-size:clamp(38px,7vw,78px);line-height:1.2}
+.section h2{display:table;line-height:1.3}
+/* garis lengkung ala lettering "DREAM" */
+.section h2::after,.hero h1::after{content:"";display:block;height:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 30' preserveAspectRatio='none' fill='none' stroke='white'%3E%3Cpath d='M2 22C60 0 110 30 160 16S260 0 298 12' stroke-width='2'/%3E%3Cpath d='M40 25C100 12 140 30 230 14'/%3E%3Cpath d='M150 2l3 11 11 3-11 3-3 11-3-11-11-3 11-3z' fill='white'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+/* judul muncul otomatis pas discroll */
+.section h2{opacity:0;filter:blur(14px);letter-spacing:.35em;clip-path:inset(0 100% 0 0);transition:all 1.4s cubic-bezier(.2,.7,.2,1)}
+.section h2.show{opacity:1;filter:none;letter-spacing:.02em;clip-path:inset(-20% -5% -20% -5%)}
+.btn:hover{box-shadow:0 10px 30px rgba(255,255,255,.3)}
+.section .btn{margin-top:30px}
+.card:hover,.project-box:hover{box-shadow:0 12px 35px rgba(255,255,255,.12)}
+@media(max-width:650px){.nav-links{gap:8px}.section h2{font-size:30px}}
